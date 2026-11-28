@@ -1,0 +1,11 @@
+1. What would happen to your framework if you forgot @Retention(RetentionPolicy.RUNTIME)? Why?
+
+If an annotation does not have runtime retention, Java does not keep it available for reflection at runtime. The default retention policy is CLASS, so the annotation may exist in the class file but calls such as getAnnotation() will not be able to read it at runtime. As a result, CampusBoot would fail to discover components, values, ranges, or routes.
+
+2. Map each CampusBoot annotation to its Spring Boot equivalent and name one thing real Spring does that your mini-framework does not.
+
+@Component corresponds to Spring's @Component, @Value corresponds to Spring's @Value, @Range is similar in purpose to validation annotations such as @Min and @Max, and @Route is similar to Spring MVC's @GetMapping. Real Spring provides much more complete component scanning, dependency injection, configuration management, request handling, and validation integration. CampusBoot only implements a small demonstration of these ideas.
+
+3. Why is setAccessible(true) both powerful and risky?
+
+setAccessible(true) allows reflection code to access private fields, constructors, and methods that normal Java access rules would restrict. This makes dependency injection and validation possible for private fields in this assignment. However, it can break encapsulation, expose internal implementation details, and create security or maintenance problems if used carelessly.
